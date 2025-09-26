@@ -19,7 +19,8 @@ namespace AirlineAPI.Repositories
             await _context.Airports.ToListAsync();
 
         public async Task<AirportEntity> GetByIdAsync(int id) =>
-            await _context.Airports.FindAsync(id);
+            await _context.Airports.AsNoTracking()
+            .FirstOrDefaultAsync(a => a.Id == id);
 
         public async Task AddAsync(AirportEntity airport)
         {

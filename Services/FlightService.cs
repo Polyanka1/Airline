@@ -1,5 +1,6 @@
 ﻿using AirlineAPI.Entity;
 using AirlineAPI.Interfaces.Repositories;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,13 @@ namespace AirlineAPI.Services
         {
             _repository = repository;
         }
+
+        public Task<Flight?> GetFlightWithDetailsAsync(int flightId)
+        {
+            return _repository.GetFlightDetailedAsync(flightId);
+        }
+
+
 
         public Task<IEnumerable<Flight>> GetAllAsync() => _repository.GetAllAsync();
         public Task<Flight> GetByIdAsync(int id) => _repository.GetByIdAsync(id);

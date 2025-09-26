@@ -17,6 +17,12 @@ namespace AirlineAPI.Services
             _repository = repository;
         }
 
+        public Task<Passenger?> GetPassengerWithTicketsAndFlightsAsync(int passengerId)
+        {
+            return _repository.GetPassengerWithTicketsAndFlightsAsync(passengerId);
+        }
+
+
         public Task<IEnumerable<Passenger>> GetAllAsync() => _repository.GetAllAsync();
         public Task<Passenger> GetByIdAsync(int id) => _repository.GetByIdAsync(id);
         public Task AddAsync(Passenger passenger) => _repository.AddAsync(passenger);

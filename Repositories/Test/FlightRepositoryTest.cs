@@ -81,6 +81,11 @@ namespace AirlineAPI.Repositories.Test
             if (flight != null) _flights.Remove(flight);
             return Task.CompletedTask;
         }
+
+        public Task<Flight?> GetFlightDetailedAsync(int flightId)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 

@@ -11,6 +11,8 @@ namespace AirlineAPI.Services
     {
         Task<IEnumerable<Flight>> GetAllAsync();
         Task<Flight> GetByIdAsync(int id);
+        Task<Flight?> GetFlightWithDetailsAsync(int flightId);
+
         Task AddAsync(Flight flight);
         Task UpdateAsync(Flight flight);
         Task DeleteAsync(int id);

@@ -166,3 +166,6 @@ D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\runtimes\win\lib\net6
 D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
 D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\Universety\проект С#\AirlineAPI\obj\Debug\net8.0\AirlineAPI.sourcelink.json
+D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\BCrypt.Net-Next.dll
+D:\Universety\проект С#\AirlineAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

@@ -52,6 +52,11 @@ namespace AirlineAPI.Repositories.Test
             return Task.CompletedTask;
 
         }
+
+        public Task<Airplane> GetWithFlightsAsync(int airplaneId)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 

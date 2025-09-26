@@ -10,6 +10,8 @@ namespace AirlineAPI.Data
         {
         }
 
+        public DbSet<User> Users { get; set; }
+
         public DbSet<AirportEntity> Airports { get; set; }
         public DbSet<Airplane> Airplanes { get; set; }
         public DbSet<Flight> Flights { get; set; }
@@ -33,9 +35,10 @@ namespace AirlineAPI.Data
 
             // Flight → Airplane
             modelBuilder.Entity<Flight>()
-                .HasOne(f => f.Airplane)
-                .WithMany()
-                .HasForeignKey(f => f.AirplaneId);
+                 .HasOne(f => f.Airplane)
+                 .WithMany(a => a.Flights)
+                 .HasForeignKey(f => f.AirplaneId);
+
 
             modelBuilder.Entity<Ticket>()
                .HasOne(t => t.Flight)

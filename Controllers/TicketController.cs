@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AirlineAPI.Controllers
 {
@@ -25,10 +26,12 @@ namespace AirlineAPI.Controllers
             _service = service;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Ticket>>> GetAll() =>
             Ok(await _service.GetAllAsync());
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<ActionResult<Ticket>> GetById(int id)
         {
@@ -38,6 +41,7 @@ namespace AirlineAPI.Controllers
             else return Ok(entity);
         }
 
+        [Authorize(Roles = "Admin,User")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Ticket ticket)
         {
@@ -45,6 +49,7 @@ namespace AirlineAPI.Controllers
             return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, ticket);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] Ticket ticket)
         {
@@ -53,6 +58,7 @@ namespace AirlineAPI.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin,User")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

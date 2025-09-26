@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AirlineAPI.Controllers
 {
@@ -25,6 +26,7 @@ namespace AirlineAPI.Controllers
             _service = service;
         }
 
+        
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Airplane>>> GetAll() =>
             Ok(await _service.GetAllAsync());
@@ -38,6 +40,17 @@ namespace AirlineAPI.Controllers
             else return Ok(entity);
         }
 
+        [HttpGet("{id}/flights")]
+        public async Task<IActionResult> GetAirplaneWithFlights(int id)
+        {
+            var airplane = await _service.GetAirplaneWithFlightsAsync(id);
+            if (airplane == null)
+                return NotFound($"Самолёт с ID {id} не найден");
+
+            return Ok(airplane);
+        }
+
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Airplane airplane)
         {
@@ -45,6 +58,7 @@ namespace AirlineAPI.Controllers
             return CreatedAtAction(nameof(GetById), new { id = airplane.Id }, airplane);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] Airplane airplane)
         {
@@ -57,6 +71,7 @@ namespace AirlineAPI.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

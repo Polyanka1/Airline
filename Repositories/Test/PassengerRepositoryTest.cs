@@ -61,6 +61,11 @@ namespace AirlineAPI.Repositories.Test
             if (passenger != null) _passengers.Remove(passenger);
             return Task.CompletedTask;
         }
+
+        public Task<Passenger?> GetPassengerWithTicketsAndFlightsAsync(int passengerId)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 
